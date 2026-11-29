@@ -81,3 +81,40 @@ delta_max  = 15*pi/180;     % Maximum deflection [rad]
 servo_rate = 60*pi/180;     % Maximum servo rate [rad/s] - temporary
 
 servo_tau  = 0.05;          % Servo time constant [s] - temporary
+
+%% Controller Output Limits
+q_ref_max = 20*pi/180;    % [rad/s]
+qdot_max  = 25*pi/180;    % [rad/s^2]
+
+%% Angle of Attack Limits
+alpha_min = -5*pi/180;    % [rad]
+alpha_max =  7*pi/180;    % [rad]
+
+%% Outer Loop Normalization Parameters
+alpha_scale = 3*pi/180;  % [rad]
+gamma_scale = 5*pi/180;  % [rad]
+q_scale     = 10*pi/180; % [rad/s]
+
+%% Optimization Weight
+w_q_outer = 0.2;
+
+%% Path Guidance Parameter
+lookahead = 500;         % [m]
+
+%% P-P-PI Controller Parameters
+
+% Flight Path Controller (P)
+Kgamma = 0.8728;
+
+% Attitude / AoA Controller (P)
+Ktheta = 2.3;
+
+% Pitch Rate Controller (PI)
+Kp_rate = 2.3;
+Ki_rate = 0.25;
+
+% Controller Sample Time
+Ts_ctrl = 0.01;
+
+% Servo Parameters
+servo_tau = 0.05;
